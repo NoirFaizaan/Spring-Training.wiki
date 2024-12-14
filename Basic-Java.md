@@ -437,3 +437,214 @@ Use in JAR Files | Standard for defining entry points. | Still works, but modifi
 </ol></body></html><!--EndFragment-->
 </body>
 </html>
+
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h3><strong>TOPIC</strong>: Access Modifiers in Java</h3>
+<hr>
+<h3><strong>Intention Behind This Concept</strong></h3>
+<ul>
+<li><strong>Public</strong>: To make a class or its members accessible from any other package.</li>
+<li><strong>Private</strong>: To encapsulate and hide the internal details of a class, allowing controlled access via methods.</li>
+<li><strong>Protected</strong>: To allow access to a class or its members within the same package and by subclasses, but not by other classes outside the package.</li>
+</ul>
+<hr>
+<h3><strong>How It Works</strong></h3>
+<h4><strong>Public</strong></h4>
+<ol>
+<li><strong>Purpose</strong>:
+<ul>
+<li>Used when you want a class, method, or variable to be accessible from any other class, even if it is in a different package.</li>
+</ul>
+</li>
+<li><strong>Scope</strong>:
+<ul>
+<li>The class, method, or field can be accessed globally, without restriction.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Example</strong>:</p>
+<pre><code class="language-java">public class PublicClass {
+    public void display() {
+        System.out.println("This is a public method.");
+    }
+}
+</code></pre>
+<hr>
+<h4><strong>Private</strong></h4>
+<ol>
+<li><strong>Purpose</strong>:
+<ul>
+<li>Used to restrict access to the class members (fields or methods) only to the class itself.</li>
+<li>Provides encapsulation by preventing direct access from outside the class.</li>
+</ul>
+</li>
+<li><strong>Scope</strong>:
+<ul>
+<li>A private class member is not accessible from outside the class, not even by subclasses or other classes in the same package.</li>
+<li>Special case: private inner classes can be created within a public outer class.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Example</strong>:</p>
+<pre><code class="language-java">public class PublicOuterClass {
+    private class PrivateInnerClass {
+        void show() {
+            System.out.println("This is a private inner class.");
+        }
+    }
+
+    public void createInnerClass() {
+        PrivateInnerClass inner = new PrivateInnerClass();
+        inner.show(); // Works fine within the outer class
+    }
+}
+</code></pre>
+<hr>
+<h4><strong>Protected</strong></h4>
+<ol>
+<li><strong>Purpose</strong>:
+<ul>
+<li>Allows access to a class or its members by subclasses or other classes in the same package.</li>
+<li>It offers more flexibility than <code inline="">private</code>, but less than <code inline="">public</code>.</li>
+</ul>
+</li>
+<li><strong>Scope</strong>:
+<ul>
+<li><strong>Subclasses</strong>: Even if the subclass is in a different package, it can access the protected members of the superclass.</li>
+<li><strong>Same Package</strong>: Any class in the same package can access protected members, even if they are not subclasses.</li>
+<li><strong>Different Package</strong>: Classes in different packages that do not extend the class cannot access the protected members.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Example</strong>:</p>
+<pre><code class="language-java">public class FirstClass {
+    protected int number = 10;
+
+    protected void display() {
+        System.out.println("Protected method in FirstClass.");
+    }
+}
+
+public class SecondClass extends FirstClass {
+    public void show() {
+        System.out.println("Accessing protected field: " + number);
+        display();  // Accessing protected method from the superclass
+    }
+}
+</code></pre>
+<hr>
+<h3><strong>When to Use It</strong></h3>
+<ul>
+<li><strong>Public</strong>:
+<ul>
+<li>Use when you want to provide universal access to a class, method, or field from any package.</li>
+</ul>
+</li>
+<li><strong>Private</strong>:
+<ul>
+<li>Use for data hiding and encapsulation, ensuring that fields and methods are only accessible within the class itself.</li>
+</ul>
+</li>
+<li><strong>Protected</strong>:
+<ul>
+<li>Use when you want to allow subclasses or classes in the same package to access specific members, but keep them hidden from the outside world.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3><strong>Why to Use It</strong></h3>
+<ul>
+<li><strong>Public</strong>:
+<ul>
+<li>Facilitates sharing and interaction between classes across different packages.</li>
+</ul>
+</li>
+<li><strong>Private</strong>:
+<ul>
+<li>Ensures data integrity and security by restricting direct access to internal class details.</li>
+</ul>
+</li>
+<li><strong>Protected</strong>:
+<ul>
+<li>Allows flexibility in inheritance and package-level access while maintaining some level of data protection.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3><strong>How to Use It</strong></h3>
+<ul>
+<li><strong>Public</strong>:
+<ul>
+<li>Simply add the <code inline="">public</code> keyword before the class, method, or field declaration.</li>
+</ul>
+</li>
+<li><strong>Private</strong>:
+<ul>
+<li>Add the <code inline="">private</code> keyword to hide the field or method from outside access.</li>
+</ul>
+</li>
+<li><strong>Protected</strong>:
+<ul>
+<li>Add the <code inline="">protected</code> keyword to allow access by subclasses or classes within the same package.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3><strong>Comparisons to Other Approaches</strong></h3>
+
+Access Modifier | Visibility | Usage | Example
+-- | -- | -- | --
+Public | Available to all classes everywhere. | Used when you need universal access. | public class MyClass { }
+Private | Only available within the same class. | Used for encapsulation, restricting access. | private int value;
+Protected | Accessible in the same package and subclasses. | Used to allow controlled inheritance. | protected int number;
+
+
+<hr>
+<h3><strong>Examples</strong></h3>
+<h4><strong>Public Example</strong></h4>
+<pre><code class="language-java">public class PublicExample {
+    public void greet() {
+        System.out.println("Hello, World!");
+    }
+}
+</code></pre>
+<h4><strong>Private Example</strong></h4>
+<pre><code class="language-java">public class PrivateExample {
+    private int secretValue = 42; // This cannot be accessed directly from outside this class.
+
+    public void setSecretValue(int value) {
+        this.secretValue = value;  // This is how we modify the private field
+    }
+
+    public int getSecretValue() {
+        return secretValue;  // Access the private field via a public method
+    }
+}
+</code></pre>
+<h4><strong>Protected Example</strong></h4>
+<pre><code class="language-java">public class BaseClass {
+    protected String message = "Hello from BaseClass";
+
+    protected void showMessage() {
+        System.out.println(message);
+    }
+}
+
+public class SubClass extends BaseClass {
+    public void display() {
+        System.out.println(message);  // Can access protected field
+        showMessage();  // Can access protected method
+    }
+}
+</code></pre>
+<hr>
+<h3><strong>Key Takeaways</strong></h3>
+<ul>
+<li><strong>Public</strong>: Use for classes or methods that should be accessible to any class, anywhere.</li>
+<li><strong>Private</strong>: Use for fields or methods that should only be accessed within the class, ensuring encapsulation.</li>
+<li><strong>Protected</strong>: Use for fields or methods that need to be accessed by subclasses or classes within the same package, but not by arbitrary classes.</li>
+</ul></body></html><!--EndFragment-->
+</body>
+</html>
