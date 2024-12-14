@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h3><strong>Topic</strong>: Overview of Basic Java Syntax</h3>
+<!--StartFragment--><html><head></head><body><h3><strong>TOPIC</strong>: Overview of Basic Java Syntax</h3>
 <hr>
 <h3><strong>Intention Behind This Concept</strong></h3>
 <p>Understanding Java's basic syntax is crucial as it forms the foundation for writing and executing programs effectively. Java's syntax ensures consistency, readability, and functionality across platforms.</p>
@@ -123,9 +123,12 @@ First Array Element: 1
 </code></pre>
 <p>This structured overview ensures a strong foundational understanding of Java syntax. Let me know if you'd like to dive deeper into specific areas!</p></body></html><!--EndFragment-->
 </body>
-</html><html>
+</html>
+
+
+<html>
 <body>
-<!--StartFragment--><html><head></head><body><h3><strong>Topic</strong>: <code inline="">public static void main(String[] args)</code> in Java</h3>
+<!--StartFragment--><html><head></head><body><h3><strong>TOPIC</strong>: <code inline="">public static void main(String[] args)</code> in Java</h3>
 <hr>
 <h3><strong>Intention Behind This Concept</strong></h3>
 <p>The <code inline="">public static void main(String[] args)</code> method serves as the entry point for Java applications. It tells the Java Virtual Machine (JVM) where to start program execution. Without a properly defined <code inline="">main</code> method, the program cannot run.</p>
@@ -225,5 +228,142 @@ Argument: World
 </li>
 </ol>
 <p>This structure ensures you're ready for questions related to the <code inline="">main</code> method in Java.</p></body></html><!--EndFragment-->
+</body>
+</html>
+
+
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h3><strong>TOPIC</strong>: Overflow, Underflow, and Autoboxing in Java</h3>
+<hr>
+<h3><strong>Intention Behind This Concept</strong></h3>
+<ul>
+<li><strong>Overflow/Underflow</strong>: To understand how Java handles cases when numeric values exceed or fall below their permissible range.</li>
+<li><strong>Autoboxing</strong>: To simplify working with collections and generics by automatically converting between primitive data types and their wrapper classes.</li>
+</ul>
+<hr>
+<h3><strong>How It Works</strong></h3>
+<h4><strong>Overflow</strong></h4>
+<ul>
+<li><strong>Definition</strong>: Occurs when a value exceeds the maximum limit of a data type. The value "wraps around" to the minimum limit and continues counting from there.</li>
+<li><strong>Behavior</strong>:
+<ul>
+<li>For <strong>integers</strong>, rolls over to the minimum value.</li>
+<li>For <strong>floating-point numbers</strong>, results in <code inline="">Infinity</code>.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Example</strong>:</p>
+<pre><code class="language-java">int max = Integer.MAX_VALUE; // 2_147_483_647
+int overflow = max + 1;      // Rolls over to -2_147_483_648
+
+double maxDouble = Double.MAX_VALUE;
+double overflowDouble = maxDouble + 1; // Results in Infinity
+</code></pre>
+<hr>
+<h4><strong>Underflow</strong></h4>
+<ul>
+<li><strong>Definition</strong>: Occurs when a value is smaller than the minimum limit of a data type.</li>
+<li><strong>Behavior</strong>:
+<ul>
+<li>For <strong>floating-point numbers</strong>, results in <code inline="">0.0</code>.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Example</strong>:</p>
+<pre><code class="language-java">double min = Double.MIN_VALUE; // 4.9E-324
+double underflow = min / 2;    // Results in 0.0
+</code></pre>
+<hr>
+<h4><strong>Autoboxing</strong></h4>
+<ul>
+<li><strong>Definition</strong>: Automatic conversion of primitive data types into their corresponding wrapper classes.</li>
+<li><strong>Purpose</strong>: Enables primitives to work seamlessly with Java collections, which only accept objects.</li>
+<li><strong>How It Works</strong>:
+<ul>
+<li>Conversion happens implicitly when assigning a primitive value to a wrapper class.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Example</strong>:</p>
+<pre><code class="language-java">// Autoboxing
+Integer intObject = 10;   // Converts primitive int to Integer object
+Character charObject = 'c'; // Converts char to Character object
+
+// Unboxing
+int primitiveInt = intObject;  // Converts Integer object back to int
+char primitiveChar = charObject; // Converts Character object back to char
+</code></pre>
+<hr>
+<h3><strong>When to Use It</strong></h3>
+<ul>
+<li>
+<p><strong>Overflow/Underflow</strong>:</p>
+<ul>
+<li>During arithmetic operations to understand possible bugs or undesired behavior.</li>
+<li>Especially relevant in numerical computations, counters, and data processing.</li>
+</ul>
+</li>
+<li>
+<p><strong>Autoboxing</strong>:</p>
+<ul>
+<li>When working with <strong>Java Collections Framework</strong> (e.g., <code inline="">ArrayList&lt;Integer&gt;</code>).</li>
+<li>To leverage features like generics that only accept objects.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3><strong>Why to Use It</strong></h3>
+<ul>
+<li><strong>Overflow/Underflow</strong>: Helps developers anticipate and debug numerical issues.</li>
+<li><strong>Autoboxing</strong>: Reduces boilerplate code and simplifies working with collections and APIs.</li>
+</ul>
+<hr>
+<h3><strong>Comparisons to Other Approaches</strong></h3>
+
+Aspect | With Autoboxing | Without Autoboxing
+-- | -- | --
+Ease of Use | Automatic conversion simplifies code | Manual wrapping increases effort
+Performance | Slight overhead due to conversion | Faster as no conversion happens
+Code Readability | More concise | Verbose
+
+
+<hr>
+<h3><strong>Example Programs</strong></h3>
+<h4><strong>Overflow and Underflow</strong></h4>
+<pre><code class="language-java">public class OverflowExample {
+    public static void main(String[] args) {
+        int max = Integer.MAX_VALUE;
+        int overflow = max + 1; // Rolls over to -2_147_483_648
+        System.out.println("Integer Overflow: " + overflow);
+
+        double min = Double.MIN_VALUE;
+        double underflow = min / 2; // Results in 0.0
+        System.out.println("Floating-Point Underflow: " + underflow);
+    }
+}
+</code></pre>
+<h4><strong>Autoboxing</strong></h4>
+<pre><code class="language-java">import java.util.ArrayList;
+
+public class AutoboxingExample {
+    public static void main(String[] args) {
+        // Autoboxing in Collections
+        ArrayList&lt;Integer&gt; numbers = new ArrayList&lt;&gt;();
+        numbers.add(10); // Autoboxes primitive int to Integer
+
+        // Accessing with Unboxing
+        int num = numbers.get(0); // Unboxes Integer to int
+        System.out.println("Autoboxed and Unboxed Value: " + num);
+    }
+}
+</code></pre>
+<hr>
+<h3><strong>Key Takeaways</strong></h3>
+<ol>
+<li><strong>Overflow/Underflow</strong>: Understand the behavior of numeric data types at their limits to prevent bugs.</li>
+<li><strong>Autoboxing</strong>: Simplifies working with collections and improves code readability but may add slight performance overhead.</li>
+</ol></body></html><!--EndFragment-->
 </body>
 </html>
