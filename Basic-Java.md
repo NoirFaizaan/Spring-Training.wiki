@@ -261,3 +261,179 @@ public class AutoboxingExample {
 </ol></body></html><!--EndFragment-->
 </body>
 </html>
+
+
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h3><strong>TOPIC</strong>: Java <code inline="">main()</code> Method Explained</h3>
+<hr>
+<h3><strong>Intention Behind This Concept</strong></h3>
+<p>The <code inline="">main()</code> method is the entry point for Java applications, making it essential to understand its structure, purpose, and flexibility. Knowing the various ways to define the <code inline="">main()</code> method and its applications can help optimize Java program design.</p>
+<hr>
+<h3><strong>How It Works</strong></h3>
+<h4><strong>Common Signature of the <code inline="">main()</code> Method</strong></h4>
+<pre><code class="language-java">public static void main(String[] args) { }
+</code></pre>
+<p><strong>Keyword Breakdown</strong>:</p>
+<ol>
+<li><strong><code inline="">public</code></strong>:
+<ul>
+<li>Access modifier allowing the JVM to call the method from anywhere.</li>
+</ul>
+</li>
+<li><strong><code inline="">static</code></strong>:
+<ul>
+<li>Ensures the method is accessible without creating an instance of the class.</li>
+<li>JVM can directly call the method without instantiating objects.</li>
+</ul>
+</li>
+<li><strong><code inline="">void</code></strong>:
+<ul>
+<li>Indicates that the method does not return a value.</li>
+</ul>
+</li>
+<li><strong><code inline="">main</code></strong>:
+<ul>
+<li>The name recognized by the JVM as the program's entry point.</li>
+</ul>
+</li>
+<li><strong><code inline="">String[] args</code></strong>:
+<ul>
+<li>Represents command-line arguments passed to the program during execution.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3><strong>Different Ways to Write the <code inline="">main()</code> Method</strong></h3>
+<ol>
+<li>
+<p><strong>Placement of Brackets</strong>:</p>
+<pre><code class="language-java">public static void main(String []args) { }
+public static void main(String args[]) { }
+</code></pre>
+</li>
+<li>
+<p><strong>Using Varargs (<code inline="">...</code>)</strong>:</p>
+<ul>
+<li>Allows any number of arguments to be passed to the method.</li>
+</ul>
+<pre><code class="language-java">public static void main(String... args) { }
+</code></pre>
+</li>
+<li>
+<p><strong>Adding Modifiers</strong>:</p>
+<ul>
+<li><strong><code inline="">strictfp</code></strong>: Ensures consistent floating-point calculations across platforms.
+<pre><code class="language-java">public strictfp static void main(String[] args) { }
+</code></pre>
+</li>
+<li><strong><code inline="">synchronized</code></strong>: Synchronizes the method, though it has no practical effect in the <code inline="">main()</code> method.
+<pre><code class="language-java">public synchronized static void main(String[] args) { }
+</code></pre>
+</li>
+<li><strong><code inline="">final</code></strong>: Prevents modification of the <code inline="">args</code> array.
+<pre><code class="language-java">public static void main(final String[] args) { }
+</code></pre>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Combining All Modifiers</strong> (Though impractical in real-world scenarios):</p>
+<pre><code class="language-java">final static synchronized strictfp void main(final String[] args) { }
+</code></pre>
+</li>
+</ol>
+<hr>
+<h3><strong>When to Use It</strong></h3>
+<ul>
+<li>Always define a <code inline="">main()</code> method in any standalone Java application.</li>
+<li>Use modifiers like <code inline="">final</code> for added immutability if necessary, such as in critical security-sensitive code.</li>
+</ul>
+<hr>
+<h3><strong>Why to Use It</strong></h3>
+<ul>
+<li>The <code inline="">main()</code> method ensures a consistent entry point for Java programs.</li>
+<li>Flexibility in modifiers and syntax allows for customization while maintaining compatibility with the JVM.</li>
+</ul>
+<hr>
+<h3><strong>How to Use It</strong></h3>
+<ol>
+<li>
+<p><strong>Define the <code inline="">main()</code> Method</strong>:</p>
+<pre><code class="language-java">public class Example {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}
+</code></pre>
+</li>
+<li>
+<p><strong>Passing Arguments to <code inline="">main()</code></strong>:</p>
+<pre><code class="language-java">public class ArgumentExample {
+    public static void main(String[] args) {
+        for (String arg : args) {
+            System.out.println("Argument: " + arg);
+        }
+    }
+}
+</code></pre>
+<p>Run the program with: <code inline="">java ArgumentExample Hello World</code><br>
+Output:</p>
+<pre><code>Argument: Hello  
+Argument: World  
+</code></pre>
+</li>
+<li>
+<p><strong>Define Multiple <code inline="">main()</code> Methods</strong>:</p>
+<pre><code class="language-java">public class TestMain {
+    public static void main(String[] args) {
+        System.out.println("Main method of TestMain");
+    }
+}
+
+public class AnotherMain {
+    public static void main(String[] args) {
+        System.out.println("Main method of AnotherMain");
+    }
+}
+</code></pre>
+<ul>
+<li>Specify the entry point when creating a <code inline="">.jar</code> file by defining the <code inline="">Main-Class</code> in the <code inline="">META-INF/MANIFEST.MF</code> file:
+<pre><code>Main-Class: TestMain
+</code></pre>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3><strong>Comparisons to Other Approaches</strong></h3>
+
+Aspect | Standard main() | Modified main()
+-- | -- | --
+Syntax Simplicity | Uses basic modifiers. | Adds optional modifiers (e.g., strictfp, final).
+Readability | Clear and standard. | Slightly less readable with extra modifiers.
+Practicality | Highly practical. | Limited use cases for additional modifiers.
+Use in JAR Files | Standard for defining entry points. | Still works, but modifiers are usually unnecessary.
+
+
+<hr>
+<h3><strong>Example</strong>: Complex <code inline="">main()</code> Method</h3>
+<pre><code class="language-java">public final strictfp class ComplexMainExample {
+    final static synchronized strictfp void main(final String[] args) {
+        System.out.println("This is a complex main method.");
+    }
+}
+</code></pre>
+<p>Output:</p>
+<pre><code>This is a complex main method.
+</code></pre>
+<hr>
+<h3><strong>Key Takeaways</strong></h3>
+<ol>
+<li><strong>Flexibility</strong>: The <code inline="">main()</code> method can be customized with various modifiers but remains JVM-compatible.</li>
+<li><strong>Multiple <code inline="">main()</code> Methods</strong>: Useful for testing or specifying different entry points in applications.</li>
+<li><strong>Entry Point Customization</strong>: Define the main class in <code inline="">MANIFEST.MF</code> for creating executable <code inline="">.jar</code> files.</li>
+</ol></body></html><!--EndFragment-->
+</body>
+</html>
